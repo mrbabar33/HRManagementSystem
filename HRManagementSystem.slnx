@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HRManagementSystem.Application/HRManagementSystem.Application.csproj" Id="9e2c3338-02e3-4377-8249-bdef07fe3be8" />
+  <Project Path="HRManagementSystem.Domain/HRManagementSystem.Domain.csproj" Id="59580160-31ad-443a-8819-90c1b5a1bbba" />
+  <Project Path="HRManagementSystem.Infrastructure/HRManagementSystem.Infrastructure.csproj" Id="b773aa40-89ce-47d3-b0d8-2ef29c63acd8" />
+  <Project Path="HRManagementSystem/HRManagementSystem.csproj" />
+</Solution>
