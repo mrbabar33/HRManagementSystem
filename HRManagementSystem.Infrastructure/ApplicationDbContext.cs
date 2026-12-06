@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HRManagementSystem.Infrastructure.Persistence;
 
-public class AppDbContext : DbContext
+public class ApplicationDbContext : DbContext
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     public DbSet<Attendance> Attendance => Set<Attendance>();
     public DbSet<Department> Departments => Set<Department>();

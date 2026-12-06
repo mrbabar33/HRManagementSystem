@@ -1,18 +1,23 @@
-﻿using HRManagementSystem.Infrastructure.Persistence;
+﻿using HRManagementSystem.Application.Common.Interfaces;
+using HRManagementSystem.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace HRManagementSystem.Infrastructure;
-
-public static class DependencyInjection
+namespace HRManagementSystem.Infrastructure
 {
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services, IConfiguration configuration)
+    public static class DependencyInjection
     {
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+        {
+            // SQL Server Connection Setup
+            services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
-        return services;
+            // Interface aur Implementation ko jorna
+            services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
+
+            return services;
+        }
     }
 }

@@ -10,4 +10,14 @@
     <ProjectReference Include="..\HRManagementSystem.Domain\HRManagementSystem.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Employees\Commands\" />
+    <Folder Include="Features\Employees\Queries\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.AspNet.Specification.Tests" Version="8.0.34" />
+  </ItemGroup>
+
 </Project>
