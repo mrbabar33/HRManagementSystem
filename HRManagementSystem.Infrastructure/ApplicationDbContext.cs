@@ -1,27 +1,36 @@
-﻿using HRManagementSystem.Domain.Entities;
+﻿using HRManagementSystem.Application.Common.Interfaces;
+using HRManagementSystem.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace HRManagementSystem.Infrastructure.Persistence;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : DbContext, IApplicationDbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
-    public DbSet<Attendance> Attendance => Set<Attendance>();
-    public DbSet<Department> Departments => Set<Department>();
-    public DbSet<Designation> Designations => Set<Designation>();
-    public DbSet<Employee> Employees => Set<Employee>();
-    public DbSet<LeaveRequest> LeaveRequests => Set<LeaveRequest>();
-    public DbSet<LeaveType> LeaveTypes => Set<LeaveType>();
-    public DbSet<Payroll> Payrolls => Set<Payroll>();
-    public DbSet<User> Users => Set<User>();
+    // Yahan 's' (plural) ka hona zaroori hai taake Interface se match kare
+    public DbSet<Attendance> Attendances { get; set; }
+    public DbSet<Department> Departments { get; set; }
+    public DbSet<Designation> Designations { get; set; }
+    public DbSet<Employee> Employees { get; set; }
+    public DbSet<LeaveRequest> LeaveRequests { get; set; }
+    public DbSet<LeaveType> LeaveTypes { get; set; }
+    public DbSet<Payroll> Payrolls { get; set; }
+    public DbSet<User> Users { get; set; }
+
+    // Interface ki requirement puri karne ke liye
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        return await base.SaveChangesAsync(cancellationToken);
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<Attendance>().ToTable("Attendance");
         modelBuilder.Entity<Payroll>().ToTable("Payroll");
 
-        // NetSalary SQL Server khud calculate karta hai
         modelBuilder.Entity<Payroll>()
             .Property(p => p.NetSalary)
             .HasComputedColumnSql("([BasicSalary]+[Allowances])-[Deductions]");
